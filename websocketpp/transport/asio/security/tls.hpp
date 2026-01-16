@@ -331,6 +331,12 @@ protected:
      */
     lib::asio::error_code cancel_socket() {
         lib::asio::error_code ec;
+
+        //!FIX: We'd like to not wait until the socket times out and instead quit immediately.
+        if(m_io_context) {
+            m_io_context->stop();
+        }
+
         get_raw_socket().cancel(ec);
         return ec;
     }
